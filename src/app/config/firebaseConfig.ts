@@ -1,14 +1,13 @@
-// config/firebaseConfig.ts
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
+  apiKey: "AIzaSyAXzKc8mRgL3tuD7nrVdyqd7oNW9I0E6YQ",
+  authDomain: "campuslostandfound-bd4ca.firebaseapp.com",
+  projectId: "campuslostandfound-bd4ca",
+  storageBucket: "campuslostandfound-bd4ca.firebasestorage.app",
+  messagingSenderId: "582713589980",
+  appId: "1:582713589980:web:2f4695a6f5e604d14c3419",
 };
 
 const app = initializeApp(firebaseConfig);
