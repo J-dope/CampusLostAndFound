@@ -1,56 +1,30 @@
-# Welcome to your Expo app 👋
+# CampusLostAndFound
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native (Expo Router) mobile application connected to **Firebase Cloud Firestore** built as part of **Mobile Application Development — Practical Tutorial 09 (Cloud Databases in React Native)** at the Department of Statistics & Computer Science, University of Kelaniya[cite: 1].
 
-## Get started
+## Overview
 
-1. Install dependencies
+`CampusLostAndFound` allows campus users to post, view, filter, update, and delete **Lost** and **Found** item notices with real-time cloud synchronization across devices using the Firebase Modular Web SDK (`onSnapshot`)[cite: 1, 2, 10, 14].
 
-   ```bash
-   npm install
-   ```
+## Key Features
 
-2. Start the app
+* **Real-Time Cloud Sync:** Automatically listens to updates in the `lost_items` Firestore collection ordered by `createdAt` (descending)[cite: 11].
+* **Create & Edit Notices:** Slide-up modal to publish new Lost/Found items or edit existing item details (`title`, `location`, `contact`, `status`)[cite: 10, 14, 18].
+* **Quick Status Toggle:** One-tap action to switch an item's status between `Lost` and `Found`[cite: 10, 13, 14].
+* **Delete Confirmation:** Confirmation dialog displaying the item's title before permanently removing the document from Firestore[cite: 14, 17, 21].
+* **Summary Counters & Filtering:** Live counts for Lost and Found items along with `All`, `Lost`, and `Found` filter chips[cite: 14].
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
+* `src/app/_layout.tsx` — Root Expo Router stack layout configuration[cite: 9].
+* `src/app/index.tsx` — Main screen UI including fixed header, stats, filters, real-time `FlatList`, and create/edit modal[cite: 9, 14].
+* `src/app/config/firebaseConfig.ts` — Firebase Web SDK initialization and Firestore (`db`) export[cite: 9].
+* `src/app/services/itemService.ts` — Firestore CRUD operations (`addItem`, `subscribeToItems`, `updateItem`, `toggleItemStatus`, `deleteItem`)[cite: 9, 10].
+* `Output_Screens/` — Application and Firestore console output screenshots[cite: 21, 22].
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Tech Stack
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+* React Native & Expo (Expo Router, Expo Go)[cite: 2, 9]
+* TypeScript[cite: 10]
+* Firebase JS Web SDK (Cloud Firestore)[cite: 2, 9]
+* `@expo/vector-icons` (Ionicons)[cite: 9, 15]
